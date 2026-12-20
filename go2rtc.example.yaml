@@ -1,0 +1,21 @@
+# go2rtc configuration template for the Cat Counter (needs go2rtc v1.9.13 or newer).
+#
+# Copy it once:   cp go2rtc.example.yaml go2rtc.yaml
+# go2rtc.yaml is in .gitignore because after logging in it holds your Xiaomi account token.
+#
+# Easiest way: do NOT type the xiaomi:// line yourself.
+#   1. Start go2rtc, open http://<pi-hostname>.local:1984 in a browser
+#   2. Add > Xiaomi > log in with your Mi Home account
+#   3. Copy the camera's xiaomi:// link, then in Config replace the line below with it
+#   4. Keep the stream name "cat_cam" (cat_counter.py expects it) and click Save & Restart
+#
+# subtype=sd  -> smaller picture, less Wi-Fi and CPU load; plenty for counting cats
+# subtype=hd  -> full resolution, use it if the cats look tiny in the picture
+
+streams:
+  cat_cam: xiaomi://ACCOUNT_ID:REGION@CAMERA_IP?did=DEVICE_ID&model=MODEL_CODE&subtype=sd
+
+# Check it:
+#   live view  : http://<pi-hostname>.local:1984
+#   snapshot   : http://<pi-hostname>.local:1984/api/frame.jpeg?src=cat_cam
+#   RTSP (VLC) : rtsp://<pi-hostname>.local:8554/cat_cam

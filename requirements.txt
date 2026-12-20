@@ -1,0 +1,6 @@
+# Install the CPU-only PyTorch FIRST (see scripts/setup_pi.sh), otherwise pip
+# pulls the multi-GB NVIDIA/CUDA build, which does not fit and is useless on a Pi:
+#   pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics
+pandas
+matplotlib

@@ -1,0 +1,21 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Models (downloaded / exported on the Pi)
+*.pt
+*_ncnn_model/
+
+# go2rtc binary and the real config (contains the Xiaomi account token)
+go2rtc
+go2rtc.yaml
+
+# Results
+cat_log.csv
+cat_chart.png
+snapshots/
+test_photos/
+
+# OS
+.DS_Store
